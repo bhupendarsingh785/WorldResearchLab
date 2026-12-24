@@ -65,6 +65,11 @@ Har claim ka source, date, method, confidence chahiye.
 | verification log | `verification.json` |
 | browser check | `browser-check.json` |
 
+## Methods — METHODS.md
+
+**deep research · deep learning · deep think · deep analysis** — chaaron ka
+matlab, steps, checklist: `METHODS.md`. `lab.py method research|learning|think|analysis`.
+
 ## Honesty rules
 
 - source ke bina claim nahi

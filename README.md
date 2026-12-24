@@ -12,6 +12,7 @@ independent verification, honesty rules.
 | kya | kahan |
 |---|---|
 | charter | `LAB-CHARTER.md` |
+| methods | `METHODS.md` — deep research · learning · think · analysis |
 | departments (15) | `departments/` — ai-research · physics · chemistry · mathematics · engineering · technology-intelligence · security · learning · 3d-research · programming-language-lab · cloud-research · robotics · electronics · biotechnology · materials-science |
 | research notes | `*.md` — BIG-MODEL-SCHOOL, ENTROPY-IN-BIG-MODELS, GITHUB-SURVEY, OWN-TECH, RESEARCH-UPGRADES, ... |
 | queue | `QUEUE.md` |
@@ -40,6 +41,7 @@ python3 lab.py verify            # Independent verification (docs + 278 formulas
 python3 lab.py brief             # lab ki haalat ek nazar me
 python3 lab.py dashboard         # dashboard.html
 python3 lab.py search "query"    # notes me dhundo
+python3 lab.py method research   # deep research checklist
 python3 -m unittest discover -s tests
 ```
 

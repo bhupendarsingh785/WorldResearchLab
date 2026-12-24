@@ -137,7 +137,8 @@ def check_doc(path):
     name = os.path.basename(path)
     # archive/charter docs — research note nahi, structure rule alag
     if name in ("README.md", "INDEX.md", "QUEUE.md", "_template.md",
-                "FAILED.md", "LAB-CHARTER.md", "EXPERIMENTS.md", "NEEDS.md"):
+                "FAILED.md", "LAB-CHARTER.md", "EXPERIMENTS.md", "NEEDS.md",
+                "METHODS.md"):
         return []
     s = _read(path)
     probs = []
@@ -352,6 +353,29 @@ def cmd_search(a):
     return 0
 
 
+def cmd_method(a):
+    """METHODS.md se checklist dikhao — deep research / learning / think / analysis."""
+    mp = os.path.join(LAB, "METHODS.md")
+    if not os.path.exists(mp):
+        print("METHODS.md nahi mila")
+        return 1
+    text = _read(mp)
+    sections = re.split(r"^## ", text, flags=re.M)[1:]
+    want = " ".join(getattr(a, "name", []) or []).lower().strip()
+    if not want:
+        for sec in sections:
+            head = sec.splitlines()[0].strip()
+            print("  -", head)
+        print("\n  lab.py method research|learning|think|analysis")
+        return 0
+    for sec in sections:
+        if want in sec.splitlines()[0].lower():
+            print("## " + sec.rstrip())
+            return 0
+    print(f"nahi mila: {want}")
+    return 1
+
+
 def main(argv=None):
     import argparse
     ap = argparse.ArgumentParser(prog="lab.py")
@@ -369,6 +393,7 @@ def main(argv=None):
     sub.add_parser("brief").set_defaults(fn=cmd_brief)
     sub.add_parser("dashboard").set_defaults(fn=cmd_dashboard)
     p = sub.add_parser("search"); p.add_argument("query", nargs="+"); p.set_defaults(fn=cmd_search)
+    p = sub.add_parser("method"); p.add_argument("name", nargs="*"); p.set_defaults(fn=cmd_method)
     a = ap.parse_args(argv)
     return a.fn(a)
 
