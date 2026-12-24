@@ -1,39 +1,59 @@
 # METHODS — deep research · deep learning · deep think · deep analysis
 
-Arjun: *"ye sirf ek shabd nahin — inka matlab system ko samjhao."*
+Arjun: *"deep ka matlab andar tak hi hota hai, gahrai se — Seetal tum bhi samjho."*
 
-Ye chaar shabd hamesha saath aate hain. Har ek ka **matlab + steps + checklist**.
-Jab bhi koi kahe "deep research karo" — neeche wala checklist chalta hai.
+## DEEP ka matlab kya hai — pehle ye
+
+**Deep = andar tak. Gahrai se.** Surface par rukna = deep nahi.
+
+| surface (deep NAHI) | andar tak (deep) |
+|---|---|
+| pehla result | source tak — paper ka method, code ki line |
+| summary | mechanism — *kaise* hota hai, *kyun* |
+| "lagta hai theek hai" | number — naapa hua |
+| "chal raha hai" | kahan tootta hai, kab |
+| ek hi nazar | **ek-ek chij** — har hissa alag se |
+| "kyun?" ek baar | "kyun?" 3 baar — root cause tak |
+| shabd | matlab — shabd ke peeche kya hai |
+
+**Deep ka test (ek line me):** kya tum bata sakte ho —
+*yeh kyun sach hai · kahan se aaya · kab tootta hai?*
+Teenon ka jawab nahi = abhi surface par ho.
+
+Ye chaar shabd isi gahrai ke chaar raaste hain:
 
 ---
 
-## 1. DEEP RESEARCH — sawal ka jawab dhundhna, andar tak
+## 1. DEEP RESEARCH — jawab ko andar tak dhundho
 
-**Matlab:** ek sawal ka jawab — kai **independent** sources se, primary tak
-jaa kar, contradiction bhi dekh kar.
+**Matlab:** ek sawal ka jawab — kai **independent** sources se, **primary tak
+jaa kar**, contradiction bhi dekh kar.
 
-**Nahi hai:** ek search · pehla result uthana · upar-upar se padhna.
+**Surface:** ek search, pehla result, blog ka summary.
+**Andar tak:** paper ka method section · code ki line · numbers · limits.
 
 **Steps**
 1. Sawaal ko chhote sawalon me todo
 2. **Primary source** dhundo — paper, official docs, code (blog nahi)
 3. 2-3 independent sources — jo ek dusre se agree kare
-4. Andar tak: summary nahi — method, numbers, limits
+4. **Andar tak jao** — summary nahi: method, numbers, limits
 5. **Contradiction** dhundo — jahan sources takraate hain
 6. Source level: **A** (official/paper) · **B** (acchi secondary) · **C** (blog/video)
 7. Date — purani baat aaj badal gayi ho sakti hai
 8. Jo nahi mila — saaf likho "nahi mila"
 
-**Checklist:** sources ≥ 2 · primary · contradiction check · date · level · "nahi mila"
+**Checklist:** sources ≥ 2 · primary · andar tak · contradiction · date · level · "nahi mila"
 
 ---
 
-## 2. DEEP LEARNING — padhna nahi, apne andar badalna
+## 2. DEEP LEARNING — gahrai se samajh, apne andar badal
 
-**Matlab:** jo seekha wo yaad me, code me, ya behaviour me utar jaaye.
-"Samajh gaya" bolna kaafi nahi — **kaam badalna** chahiye.
+**Matlab:** jo seekha wo yaad me, code me, behaviour me utar jaaye.
+"Samajh gaya" bolna kaafi nahi — **gahrai se samajh ke kaam badalna**.
 
-**Nahi hai:** ek baar padh kar aage badh jaana.
+**Surface:** padh liya, "samajh gaya", aage badh gaye.
+**Andar tak:** apne shabdon me likh sakte ho · test kar sakte ho ·
+naap sakte ho · kahan lagta hai bata sakte ho.
 
 **Steps**
 1. Apne shabdon me likho (copy-paste nahi)
@@ -50,12 +70,13 @@ val −0.2116 → default kar diya → EXPERIMENTS.md me likha. Padha nahi, seek
 
 ---
 
-## 3. DEEP THINK — karne se pehle rukna
+## 3. DEEP THINK — soch ko andar tak le jao
 
 **Matlab:** kaam shuru karne se pehle sochna — asli sawaal, assumptions,
-raaste, failure modes.
+raaste, failure modes. **Soch bhi surface par nahi — gahrai tak.**
 
-**Nahi hai:** pehla idea pakad kar turant code likhna.
+**Surface:** pehla idea pakad kar turant code.
+**Andar tak:** sawaal ke peeche ka sawaal · assumption todna · "kya galat ho sakta hai".
 
 **Steps**
 1. **Asli sawaal kya hai?** — shabd ke peeche ka matlab
@@ -73,12 +94,13 @@ maangne se pehle jo tha wahi wapas mila.
 
 ---
 
-## 4. DEEP ANALYSIS — tukdon me todo, naapo, ek-ek karke
+## 4. DEEP ANALYSIS — ek-ek chij, andar tak naapo
 
 **Matlab:** cheez ko hisson me todkar, har hisse ko **naap** kar, alternative
-se compare karke dekhna — kahan kamzor hai.
+se compare karke dekhna — kahan kamzor hai. **Ek-ek chij, andar tak.**
 
-**Nahi hai:** "lagta hai theek hai" · "mostly chal raha hai".
+**Surface:** "lagta hai theek hai" · "mostly chal raha hai".
+**Andar tak:** har hissa alag se · har number ke saath · root cause tak.
 
 **Steps**
 1. **Todo** — hisse (file, function, layer, step)
@@ -105,4 +127,4 @@ se compare karke dekhna — kahan kamzor hai.
 | kuch toota / dheema / "theek hai?" | **deep analysis** |
 
 **Sab ek saath:** research → think → learn → analyse — phir kadam.
-Ek bhi step chhoot gaya = adhoora.
+**Aur har ek me ek hi niyam: andar tak, gahrai se — surface par nahi.**
