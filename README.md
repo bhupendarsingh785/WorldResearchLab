@@ -12,14 +12,15 @@ independent verification, honesty rules.
 | kya | kahan |
 |---|---|
 | charter | `LAB-CHARTER.md` |
-| departments (8) | `departments/` — ai-research · physics · chemistry · mathematics · engineering · technology-intelligence · security · learning |
+| departments (15) | `departments/` — ai-research · physics · chemistry · mathematics · engineering · technology-intelligence · security · learning · 3d-research · programming-language-lab · cloud-research · robotics · electronics · biotechnology · materials-science |
 | research notes | `*.md` — BIG-MODEL-SCHOOL, ENTROPY-IN-BIG-MODELS, GITHUB-SURVEY, OWN-TECH, RESEARCH-UPGRADES, ... |
 | queue | `QUEUE.md` |
 | failed experiments | `FAILED.md` |
+| experiment log | `EXPERIMENTS.md` |
 | index | `INDEX.md` (auto) |
 | toolkit | `lab.py` · `verify.py` · `browser_check.js` |
 | tests | `tests/` |
-| reports | `verification.json` · `browser-check.json` |
+| reports | `verification.json` · `browser-check.json` · `dashboard.html` |
 
 ## Toolkit
 
@@ -34,6 +35,8 @@ python3 lab.py hf "query"        # HuggingFace dataset search
 python3 lab.py wiki "title"      # Hindi Wikipedia summary
 python3 lab.py browser           # Chromium: docs render + source links
 python3 lab.py verify            # Independent verification (docs + 278 formulas)
+python3 lab.py brief             # lab ki haalat ek nazar me
+python3 lab.py dashboard         # dashboard.html
 python3 -m unittest discover -s tests
 ```
 

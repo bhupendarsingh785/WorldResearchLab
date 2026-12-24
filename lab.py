@@ -13,6 +13,8 @@ Research karna aasan ho — queue, template, check, index, aur fetch tools.
     python3 research/lab.py wiki "title"         # Hindi Wikipedia summary
     python3 research/lab.py browser              # Chromium: docs render + source links
     python3 research/lab.py verify               # Independent verification (docs + 278 formulas)
+    python3 research/lab.py brief                # lab ki haalat ek nazar me
+    python3 research/lab.py dashboard            # dashboard.html
 
 Niyam (research/README.md): yahan sirf research — code baad me.
 """
@@ -120,7 +122,7 @@ def check_doc(path):
     name = os.path.basename(path)
     # archive/charter docs — research note nahi, structure rule alag
     if name in ("README.md", "INDEX.md", "QUEUE.md", "_template.md",
-                "FAILED.md", "LAB-CHARTER.md"):
+                "FAILED.md", "LAB-CHARTER.md", "EXPERIMENTS.md"):
         return []
     s = _read(path)
     probs = []
@@ -235,6 +237,82 @@ def cmd_verify(_a):
     return r.returncode
 
 
+def _jload(name):
+    p = os.path.join(LAB, name)
+    if not os.path.exists(p):
+        return None
+    with open(p, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def cmd_brief(_a):
+    """Lab ki haalat — ek nazar me."""
+    rows = queue_rows()
+    docs = [f for f in os.listdir(LAB) if f.endswith(".md")]
+    depts = os.listdir(os.path.join(LAB, "departments")) if os.path.isdir(
+        os.path.join(LAB, "departments")) else []
+    ver = _jload("verification.json") or {}
+    br = _jload("browser-check.json") or {}
+    print("WORLD RESEARCH LAB — brief")
+    print(f"  docs: {len(docs)} · departments: {len([d for d in depts if d != 'README.md'])}")
+    print(f"  queue: {sum(1 for r in rows if not r['done'])} baaki / {len(rows)} total")
+    print(f"  verification: {'ALL OK' if ver.get('all_ok') else 'nahi chala / fail'}")
+    print(f"  browser check: {'ok' if br.get('ok') else 'nahi chala / fail'}")
+    for r in rows:
+        if not r["done"]:
+            print(f"    [ ] {r['text']}")
+    return 0
+
+
+def cmd_dashboard(_a):
+    """dashboard.html — lab ka poora naksha ek page me."""
+    rows = queue_rows()
+    ver = _jload("verification.json") or {}
+    br = _jload("browser-check.json") or {}
+    docs = []
+    for f in sorted(os.listdir(LAB)):
+        if f.endswith(".md") and f not in ("README.md", "INDEX.md", "QUEUE.md",
+                                            "_template.md"):
+            s = _read(os.path.join(LAB, f))
+            title = next((ln[2:].strip() for ln in s.splitlines()
+                          if ln.startswith("# ")), f)
+            docs.append((f, title, len(s)))
+    depts = []
+    dd = os.path.join(LAB, "departments")
+    if os.path.isdir(dd):
+        for f in sorted(os.listdir(dd)):
+            if f.endswith(".md") and f != "README.md":
+                s = _read(os.path.join(dd, f))
+                depts.append((f[:-3], next((ln[2:].strip() for ln in s.splitlines()
+                                            if ln.startswith("# ")), f)))
+
+    h = ['<!doctype html><html><head><meta charset="utf-8"><title>WorldResearchLab</title>',
+         '<style>body{font-family:system-ui,sans-serif;margin:24px;max-width:1000px}',
+         'table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;',
+         'padding:4px 8px;text-align:left}h2{margin-top:28px}.ok{color:#0a0}',
+         '.no{color:#c00}</style></head><body><h1>WorldResearchLab</h1>']
+    h.append(f'<p>docs {len(docs)} · departments {len(depts)} · queue '
+             f'{sum(1 for r in rows if not r["done"])} baaki</p>')
+    h.append('<h2>Queue</h2><ul>')
+    for r in rows:
+        h.append(f'<li>{"[x]" if r["done"] else "[ ]"} {r["text"]}</li>')
+    h.append('</ul><h2>Departments</h2><table><tr><th>department</th><th>title</th></tr>')
+    for k, t in depts:
+        h.append(f'<tr><td>{k}</td><td>{t}</td></tr>')
+    h.append('</table><h2>Research notes</h2><table><tr><th>file</th><th>title</th><th>size</th></tr>')
+    for f, t, n in docs:
+        h.append(f'<tr><td>{f}</td><td>{t}</td><td>{n}</td></tr>')
+    h.append('</table><h2>Verification</h2><p class="%s">%s</p>' % (
+        'ok' if ver.get('all_ok') else 'no',
+        'ALL OK' if ver.get('all_ok') else 'fail / nahi chala'))
+    h.append('<p>browser check: %s</p>' % ('ok' if br.get('ok') else 'fail / nahi chala'))
+    h.append('</body></html>')
+    out = os.path.join(LAB, "dashboard.html")
+    _write(out, "\n".join(h))
+    print(f"dashboard.html likha ({len(docs)} docs, {len(depts)} departments)")
+    return 0
+
+
 def main(argv=None):
     import argparse
     ap = argparse.ArgumentParser(prog="lab.py")
@@ -249,6 +327,8 @@ def main(argv=None):
     p = sub.add_parser("wiki"); p.add_argument("query", nargs="+"); p.set_defaults(fn=cmd_wiki)
     sub.add_parser("browser").set_defaults(fn=cmd_browser)
     sub.add_parser("verify").set_defaults(fn=cmd_verify)
+    sub.add_parser("brief").set_defaults(fn=cmd_brief)
+    sub.add_parser("dashboard").set_defaults(fn=cmd_dashboard)
     a = ap.parse_args(argv)
     return a.fn(a)
 
