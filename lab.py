@@ -449,7 +449,8 @@ def cmd_evidence(a):
     lines = ["# Evidence store — claim -> source -> confidence", "",
              "| note | #sources | confidence | top sources |", "|---|---|---|---|"]
     for name, n, conf, top in rows:
-        lines.append(f"| {name} | {n} | {conf} | {'; '.join(t[:60] for t in top)} |")
+        # source ko beech me mat kaato (URL tootta tha — 24 Dec 2026)
+        lines.append(f"| {name} | {n} | {conf} | {'; '.join(top)} |")
     out = os.path.join(LAB, "EVIDENCE.md")
     open(out, "w", encoding="utf-8").write("\n".join(lines) + "\n")
     print(f"EVIDENCE.md: {len(rows)} notes")
