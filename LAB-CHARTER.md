@@ -20,7 +20,7 @@ verify karna, nayi cheez banana**.
 | **Chemistry Lab** | molecules, reactions | **77 formulas** + selftest |
 | **Mathematics Lab** | equations, proofs, numerical | **95 formulas** + selftest |
 | **Engineering** | software, algorithms, tools | 141 tools (vfy), seetal-llm-2 repo |
-| **Technology Intelligence** | naye models, launches | research/BIG-MODEL-SCHOOL, ENTROPY-IN-BIG-MODELS |
+| **Technology Intelligence** | naye models, launches | BIG-MODEL-SCHOOL.md, ENTROPY-IN-BIG-MODELS.md |
 | **Security Research** | defensive, audit | leak_check, audit_repo, truth_check |
 | **Learning & Skills** | naye methods | memory, research queue |
 
@@ -58,7 +58,7 @@ Har claim ka source, date, method, confidence chahiye.
 
 | kya | kahan |
 |---|---|
-| research notes | `research/*.md` |
+| research notes | `*.md` (repo root) |
 | queue (baaki/complete) | `QUEUE.md` |
 | failed experiments | `FAILED.md` |
 | index | `INDEX.md` (auto) |

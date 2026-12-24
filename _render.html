@@ -439,6 +439,36 @@
 <li>jo naapa nahi, wo nahi liya</li>
 <li>simulation ≠ real experiment</li>
 <li>failed experiment bhi likho (FAILED.md)</li>
+</section><section data-doc="NEEDS.md">
+<h1>Lab me kya aur chahiye — gap analysis (24 Dec 2026)</h1>
+<p>Research se: ELN (electronic lab notebook) + FAIR principles</p>
+<p>(Findable, Accessible, Interoperable, Reusable) + audit trail.</p>
+<p>| need | kyun | hamare paas | halat |</p>
+<p>|---|---|---|---|</p>
+<p>| structured metadata | reproducibility | template: Confidence · Reproducible · Verified | partial (purane notes me nahi) |</p>
+<p>| **audit trail** | kaun kab kya kiya | — | ❌ → `AUDIT.log` (naya) |</p>
+<p>| **search / findability** | FAIR "F" | — | ❌ → `lab.py search` (naya) |</p>
+<p>| templates | speed | `_template.md` | ✅ |</p>
+<p>| versioning | provenance | git | ✅ |</p>
+<p>| backup | data loss | GitHub remote | ✅ |</p>
+<p>| experiment log | reproducibility | `EXPERIMENTS.md` | ✅ |</p>
+<p>| failed experiments | dobara galti na ho | `FAILED.md` | ✅ |</p>
+<p>| verification | "verified" claim | `verify.py` + 278 formula bank | ✅ |</p>
+<p>| browser check | render + links | `browser_check.js` | ✅ |</p>
+<p>| queue | kaam ka track | `QUEUE.md` | ✅ |</p>
+<p>| knowledge graph | notes ke beech rishta | — | ❌ (next) |</p>
+<p>| evidence store (claim→source→confidence) | strong proof | partial (notes me sources) | ❌ (next) |</p>
+<p>| reproducibility check (command chalta hai?) | dobara bana sakte hain | — | ❌ (next) |</p>
+<p>| departments (15) | scope | `departments/` | ✅ |</p>
+<p>| dashboard | ek nazar | `dashboard.html` | ✅ |</p>
+<p>| source verifier (URL alive) | dead link | `browser_check.js` (7 checked) | ✅ |</p>
+<h2>Abhi banaya (24 Dec)</h2>
+<p>1. **`AUDIT.log`** — audit trail: har lab action (new/done/check/verify/browser/dashboard)</p>
+<p>2. **`lab.py search "query"`** — notes me dhundo (FAIR Findable)</p>
+<h2>Agla (queue me)</h2>
+<li>knowledge graph (notes ↔ notes)</li>
+<li>evidence store (claim → source → confidence)</li>
+<li>reproducibility check (note ka command chalta hai?)</li>
 </section><section data-doc="OWN-TECH.md">
 <h1>SEETAL ki apni technology — research + design (24 Dec 2026)</h1>
 <p>Arjun: *"hamen thoda alag chalna hai inse, unse bhi advance karke... apne liye</p>
