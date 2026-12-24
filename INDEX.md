@@ -3,9 +3,13 @@
 | file | title | date | size |
 |---|---|---|---|
 | `BIG-MODEL-SCHOOL.md` | Bade model ka school — kya sikhaya (24 Dec 2026) | - | 6021 |
-| `ENTROPY-IN-BIG-MODELS.md` | Entropy bade models me — deep research (24 Dec 2026) | - | 4228 |
-| `GITHUB-RESEARCH.md` | GitHub research — kya kaam ka, kya bekaar (24 Dec 2026) | - | 1943 |
+| `ENTROPY-IN-BIG-MODELS.md` | Entropy bade models me — deep research (24 Dec 2026) | - | 4947 |
+| `EXPERIMENTS.md` | Experiment log | - | 2255 |
+| `FAILED.md` | Failed experiments archive | - | 1195 |
+| `GITHUB-RESEARCH.md` | GitHub research — kya kaam ka, kya bekaar (24 Dec 2026) | - | 2234 |
 | `GITHUB-SURVEY.md` | GitHub survey — poora scan (24 Dec 2026) | - | 5283 |
+| `LAB-CHARTER.md` | SEETAL Research Lab — Charter (24 Dec 2026) | - | 2645 |
+| `NEEDS.md` | Lab me kya aur chahiye — gap analysis (24 Dec 2026) | - | 1688 |
 | `OWN-TECH.md` | SEETAL ki apni technology — research + design (24 Dec 2026) | - | 6553 |
 | `RESEARCH-UPGRADES.md` | Research se upgrades (24 Dec 2026) | - | 3005 |
 

@@ -15,6 +15,7 @@ Research karna aasan ho — queue, template, check, index, aur fetch tools.
     python3 research/lab.py verify               # Independent verification (docs + 278 formulas)
     python3 research/lab.py brief                # lab ki haalat ek nazar me
     python3 research/lab.py dashboard            # dashboard.html
+    python3 research/lab.py search "query"       # notes me dhundo
 
 Niyam (research/README.md): yahan sirf research — code baad me.
 """
@@ -43,6 +44,18 @@ def _read(p):
 def _write(p, s):
     with open(p, "w", encoding="utf-8") as fh:
         fh.write(s)
+
+
+AUDIT = os.path.join(LAB, "AUDIT.log")
+
+
+def _audit(action, detail=""):
+    """Audit trail — kaun kab kya kiya (ELN standard)."""
+    try:
+        with open(AUDIT, "a", encoding="utf-8") as fh:
+            fh.write(f"{time.strftime('%Y-%m-%dT%H:%M:%S')} {action} {detail}\n")
+    except Exception:
+        pass
 
 
 def _slug(topic):
@@ -89,6 +102,7 @@ def cmd_new(a):
         _write(path, tmpl.replace("{topic}", topic)
                           .replace("{date}", time.strftime("%Y-%m-%d")))
         print(f"note bana: research/{os.path.basename(path)}")
+        _audit("new", os.path.basename(path))
     if not any(r["slug"] == slug for r in queue_rows()):
         with open(QUEUE, "a", encoding="utf-8") as fh:
             fh.write(f"- [ ] {topic}\n")
@@ -112,6 +126,7 @@ def cmd_done(a):
         print(f"queue me nahi mila: {slug}")
         return 1
     _write(QUEUE, "\n".join(lines) + "\n")
+    _audit("done", slug)
     print(f"done: {slug}")
     return 0
 
@@ -122,7 +137,7 @@ def check_doc(path):
     name = os.path.basename(path)
     # archive/charter docs — research note nahi, structure rule alag
     if name in ("README.md", "INDEX.md", "QUEUE.md", "_template.md",
-                "FAILED.md", "LAB-CHARTER.md", "EXPERIMENTS.md"):
+                "FAILED.md", "LAB-CHARTER.md", "EXPERIMENTS.md", "NEEDS.md"):
         return []
     s = _read(path)
     probs = []
@@ -177,6 +192,7 @@ def cmd_index(_a):
     out.append(f"Queue: {sum(1 for r in q if not r['done'])} baaki · "
                f"{sum(1 for r in q if r['done'])} complete")
     _write(INDEX, "\n".join(out) + "\n")
+    _audit("index", f"{len(rows)} docs")
     print(f"INDEX.md likha ({len(rows)} docs)")
     return 0
 
@@ -309,7 +325,30 @@ def cmd_dashboard(_a):
     h.append('</body></html>')
     out = os.path.join(LAB, "dashboard.html")
     _write(out, "\n".join(h))
+    _audit("dashboard", f"{len(docs)} docs")
     print(f"dashboard.html likha ({len(docs)} docs, {len(depts)} departments)")
+    return 0
+
+
+def cmd_search(a):
+    """FAIR 'Findable' — notes me dhundo (lexical)."""
+    import glob
+    q = " ".join(a.query).lower()
+    terms = [t for t in q.split() if len(t) > 1]
+    if not terms:
+        print("query chhota hai")
+        return 1
+    hits = []
+    for f in sorted(glob.glob(os.path.join(LAB, "*.md")) +
+                    glob.glob(os.path.join(LAB, "departments", "*.md"))):
+        s = _read(f).lower()
+        score = sum(s.count(t) for t in terms)
+        if score:
+            hits.append((score, os.path.basename(f)))
+    hits.sort(reverse=True)
+    for sc, f in hits[:15]:
+        print(f"  {sc:4d}  {f}")
+    print(f"  {len(hits)} file me mila (top 15 dikhaye)")
     return 0
 
 
@@ -329,6 +368,7 @@ def main(argv=None):
     sub.add_parser("verify").set_defaults(fn=cmd_verify)
     sub.add_parser("brief").set_defaults(fn=cmd_brief)
     sub.add_parser("dashboard").set_defaults(fn=cmd_dashboard)
+    p = sub.add_parser("search"); p.add_argument("query", nargs="+"); p.set_defaults(fn=cmd_search)
     a = ap.parse_args(argv)
     return a.fn(a)
 

@@ -17,6 +17,8 @@ independent verification, honesty rules.
 | queue | `QUEUE.md` |
 | failed experiments | `FAILED.md` |
 | experiment log | `EXPERIMENTS.md` |
+| gap analysis | `NEEDS.md` |
+| audit trail | `AUDIT.log` |
 | index | `INDEX.md` (auto) |
 | toolkit | `lab.py` · `verify.py` · `browser_check.js` |
 | tests | `tests/` |
@@ -37,6 +39,7 @@ python3 lab.py browser           # Chromium: docs render + source links
 python3 lab.py verify            # Independent verification (docs + 278 formulas)
 python3 lab.py brief             # lab ki haalat ek nazar me
 python3 lab.py dashboard         # dashboard.html
+python3 lab.py search "query"    # notes me dhundo
 python3 -m unittest discover -s tests
 ```
 
