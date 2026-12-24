@@ -8,3 +8,6 @@
 - [ ] Semantic entropy self-check — kai sample, meaning cluster
 - [ ] Loop transformer — pre-trained base ko loop me adapt karna
 - [ ] LFM2 hybrid — gated short conv + thode GQA
+- [ ] Knowledge graph — notes ke beech rishte
+- [ ] Evidence store — claim → source → confidence
+- [ ] Reproducibility check — note ka command chalta hai?
