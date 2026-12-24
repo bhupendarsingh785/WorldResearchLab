@@ -399,7 +399,7 @@
 <p>| **Chemistry Lab** | molecules, reactions | **77 formulas** + selftest |</p>
 <p>| **Mathematics Lab** | equations, proofs, numerical | **95 formulas** + selftest |</p>
 <p>| **Engineering** | software, algorithms, tools | 141 tools (vfy), seetal-llm-2 repo |</p>
-<p>| **Technology Intelligence** | naye models, launches | research/BIG-MODEL-SCHOOL, ENTROPY-IN-BIG-MODELS |</p>
+<p>| **Technology Intelligence** | naye models, launches | BIG-MODEL-SCHOOL.md, ENTROPY-IN-BIG-MODELS.md |</p>
 <p>| **Security Research** | defensive, audit | leak_check, audit_repo, truth_check |</p>
 <p>| **Learning &amp; Skills** | naye methods | memory, research queue |</p>
 <p>**Formula bank:** 278 verified formulas (vfy: physics.py, chemistry.py,</p>
@@ -428,17 +428,114 @@
 <h2>Knowledge infrastructure</h2>
 <p>| kya | kahan |</p>
 <p>|---|---|</p>
-<p>| research notes | `research/*.md` |</p>
+<p>| research notes | `*.md` (repo root) |</p>
 <p>| queue (baaki/complete) | `QUEUE.md` |</p>
 <p>| failed experiments | `FAILED.md` |</p>
 <p>| index | `INDEX.md` (auto) |</p>
 <p>| verification log | `verification.json` |</p>
 <p>| browser check | `browser-check.json` |</p>
+<h2>Methods — METHODS.md</h2>
+<p>**deep research · deep learning · deep think · deep analysis** — chaaron ka</p>
+<p>matlab, steps, checklist: `METHODS.md`. `lab.py method research|learning|think|analysis`.</p>
 <h2>Honesty rules</h2>
 <li>source ke bina claim nahi</li>
 <li>jo naapa nahi, wo nahi liya</li>
 <li>simulation ≠ real experiment</li>
 <li>failed experiment bhi likho (FAILED.md)</li>
+</section><section data-doc="METHODS.md">
+<h1>METHODS — deep research · deep learning · deep think · deep analysis</h1>
+<p>Arjun: *"deep ka matlab andar tak hi hota hai, gahrai se — Seetal tum bhi samjho."*</p>
+<h2>DEEP ka matlab kya hai — pehle ye</h2>
+<p>**Deep = andar tak. Gahrai se.** Surface par rukna = deep nahi.</p>
+<p>| surface (deep NAHI) | andar tak (deep) |</p>
+<p>|---|---|</p>
+<p>| pehla result | source tak — paper ka method, code ki line |</p>
+<p>| summary | mechanism — *kaise* hota hai, *kyun* |</p>
+<p>| "lagta hai theek hai" | number — naapa hua |</p>
+<p>| "chal raha hai" | kahan tootta hai, kab |</p>
+<p>| ek hi nazar | **ek-ek chij** — har hissa alag se |</p>
+<p>| "kyun?" ek baar | "kyun?" 3 baar — root cause tak |</p>
+<p>| shabd | matlab — shabd ke peeche kya hai |</p>
+<p>**Deep ka test (ek line me):** kya tum bata sakte ho —</p>
+<p>*yeh kyun sach hai · kahan se aaya · kab tootta hai?*</p>
+<p>Teenon ka jawab nahi = abhi surface par ho.</p>
+<p>Ye chaar shabd isi gahrai ke chaar raaste hain:</p>
+<p>---</p>
+<h2>1. DEEP RESEARCH — jawab ko andar tak dhundho</h2>
+<p>**Matlab:** ek sawal ka jawab — kai **independent** sources se, **primary tak</p>
+<p>jaa kar**, contradiction bhi dekh kar.</p>
+<p>**Surface:** ek search, pehla result, blog ka summary.</p>
+<p>**Andar tak:** paper ka method section · code ki line · numbers · limits.</p>
+<p>**Steps**</p>
+<p>1. Sawaal ko chhote sawalon me todo</p>
+<p>2. **Primary source** dhundo — paper, official docs, code (blog nahi)</p>
+<p>3. 2-3 independent sources — jo ek dusre se agree kare</p>
+<p>4. **Andar tak jao** — summary nahi: method, numbers, limits</p>
+<p>5. **Contradiction** dhundo — jahan sources takraate hain</p>
+<p>6. Source level: **A** (official/paper) · **B** (acchi secondary) · **C** (blog/video)</p>
+<p>7. Date — purani baat aaj badal gayi ho sakti hai</p>
+<p>8. Jo nahi mila — saaf likho "nahi mila"</p>
+<p>**Checklist:** sources ≥ 2 · primary · andar tak · contradiction · date · level · "nahi mila"</p>
+<p>---</p>
+<h2>2. DEEP LEARNING — gahrai se samajh, apne andar badal</h2>
+<p>**Matlab:** jo seekha wo yaad me, code me, behaviour me utar jaaye.</p>
+<p>"Samajh gaya" bolna kaafi nahi — **gahrai se samajh ke kaam badalna**.</p>
+<p>**Surface:** padh liya, "samajh gaya", aage badh gaye.</p>
+<p>**Andar tak:** apne shabdon me likh sakte ho · test kar sakte ho ·</p>
+<p>naap sakte ho · kahan lagta hai bata sakte ho.</p>
+<p>**Steps**</p>
+<p>1. Apne shabdon me likho (copy-paste nahi)</p>
+<p>2. Purane gyan se jodo — kahan lagta hai</p>
+<p>3. **Test karo** — apply karo (formula · code · experiment)</p>
+<p>4. **Naapo** — number se dekho fayda hua ya nahi</p>
+<p>5. Memory me likho (research note + memory repo)</p>
+<p>6. Baad me dobara check</p>
+<p>**Checklist:** own words · linked · tested · measured · stored</p>
+<p>**Example:** WSD — padha (IMU-1 paper) → ablation chalaya (800 steps) →</p>
+<p>val −0.2116 → default kar diya → EXPERIMENTS.md me likha. Padha nahi, seekha.</p>
+<p>---</p>
+<h2>3. DEEP THINK — soch ko andar tak le jao</h2>
+<p>**Matlab:** kaam shuru karne se pehle sochna — asli sawaal, assumptions,</p>
+<p>raaste, failure modes. **Soch bhi surface par nahi — gahrai tak.**</p>
+<p>**Surface:** pehla idea pakad kar turant code.</p>
+<p>**Andar tak:** sawaal ke peeche ka sawaal · assumption todna · "kya galat ho sakta hai".</p>
+<p>**Steps**</p>
+<p>1. **Asli sawaal kya hai?** — shabd ke peeche ka matlab</p>
+<p>2. Hidden assumptions kya hain?</p>
+<p>3. **2-3 raaste** — har ek ka fayda/nuksan</p>
+<p>4. Kya galat ho sakta hai? (failure mode)</p>
+<p>5. Sabse **sasta test** jo sach bataye</p>
+<p>6. Phir karo</p>
+<p>**Checklist:** asli sawaal · assumptions · alternatives · failure mode · sasta test</p>
+<p>**Example:** "2 CPU chahiye?" → pehle socha: kya 1 CPU poora mil raha hai?</p>
+<p>→ `ps` me stuck node process (58.8% CPU) mila → kill → 2x tez. Naya CPU</p>
+<p>maangne se pehle jo tha wahi wapas mila.</p>
+<p>---</p>
+<h2>4. DEEP ANALYSIS — ek-ek chij, andar tak naapo</h2>
+<p>**Matlab:** cheez ko hisson me todkar, har hisse ko **naap** kar, alternative</p>
+<p>se compare karke dekhna — kahan kamzor hai. **Ek-ek chij, andar tak.**</p>
+<p>**Surface:** "lagta hai theek hai" · "mostly chal raha hai".</p>
+<p>**Andar tak:** har hissa alag se · har number ke saath · root cause tak.</p>
+<p>**Steps**</p>
+<p>1. **Todo** — hisse (file, function, layer, step)</p>
+<p>2. Har hisse ko **naapo** — number (val loss, ms, count)</p>
+<p>3. **Compare** karo — alternative se</p>
+<p>4. **Root cause** dhundo — "kyun" 3 baar poocho</p>
+<p>5. **Weak point** dhundo — kahan sabse zyada girta hai</p>
+<p>6. Likhो: kya naapa · kya nikla · kya bacha</p>
+<p>**Checklist:** todos · numbers · compare · root cause · weak point · likha</p>
+<p>**Example:** "training dheemi hai" → 139.6 ms/step naapa → threads test</p>
+<p>(1/2/4 = 40/46/53) → root cause: stuck process + threads → 48 ms/step (2.9x).</p>
+<p>---</p>
+<h2>Kaun kab</h2>
+<p>| kaam | method |</p>
+<p>|---|---|</p>
+<p>| naya topic, jawab nahi pata | **deep research** |</p>
+<p>| padha, yaad karna hai | **deep learning** |</p>
+<p>| kaam shuru karne se pehle | **deep think** |</p>
+<p>| kuch toota / dheema / "theek hai?" | **deep analysis** |</p>
+<p>**Sab ek saath:** research → think → learn → analyse — phir kadam.</p>
+<p>**Aur har ek me ek hi niyam: andar tak, gahrai se — surface par nahi.**</p>
 </section><section data-doc="NEEDS.md">
 <h1>Lab me kya aur chahiye — gap analysis (24 Dec 2026)</h1>
 <p>Research se: ELN (electronic lab notebook) + FAIR principles</p>
