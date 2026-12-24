@@ -138,8 +138,8 @@ def check_doc(path):
     # archive/charter docs — research note nahi, structure rule alag
     if name in ("README.md", "INDEX.md", "QUEUE.md", "_template.md",
                 "FAILED.md", "LAB-CHARTER.md", "EXPERIMENTS.md", "NEEDS.md",
-                "METHODS.md"):
-        return []
+                "METHODS.md", "GRAPH.md", "EVIDENCE.md"):
+        return []  # structure docs / generated (GRAPH, EVIDENCE)
     s = _read(path)
     probs = []
     if not s.lstrip().startswith("# "):
@@ -376,6 +376,112 @@ def cmd_method(a):
     return 1
 
 
+# ---------------------------------------------------------------------------
+# Queue ke pending items (24 Dec 2026): knowledge graph, evidence store,
+# reproducibility check.
+# ---------------------------------------------------------------------------
+
+_META = {"README.md", "INDEX.md", "_template.md", "METHODS.md", "NEEDS.md",
+         "QUEUE.md", "FAILED.md", "EXPERIMENTS.md", "LAB-CHARTER.md",
+         "GRAPH.md", "EVIDENCE.md"}
+
+_STOP = {"that", "this", "with", "from", "have", "been", "will", "they",
+         "their", "there", "which", "about", "into", "than", "then", "also",
+         "more", "most", "some", "such", "only", "over", "very", "when",
+         "what", "were", "where", "these", "those", "other", "after", "before"}
+
+
+def _note_files():
+    import glob
+    return [f for f in sorted(glob.glob(os.path.join(LAB, "*.md")))
+            if os.path.basename(f) not in _META]
+
+
+def _keywords(text):
+    import re
+    ws = re.findall(r"[a-zA-Z][a-zA-Z0-9_+-]{4,}", text.lower())
+    return {w for w in ws if w not in _STOP}
+
+
+def cmd_graph(a):
+    """Knowledge graph — notes ke beech rishte (shared terms)."""
+    notes = _note_files()
+    kws = {os.path.basename(f): _keywords(_read(f)) for f in notes}
+    edges = []
+    names = list(kws)
+    for i in range(len(names)):
+        for j in range(i + 1, len(names)):
+            shared = kws[names[i]] & kws[names[j]]
+            if len(shared) >= 8:
+                edges.append((names[i], names[j], len(shared), sorted(shared)[:5]))
+    edges.sort(key=lambda e: -e[2])
+    lines = ["# Knowledge graph — notes ke beech rishte", "",
+             f"Notes: {len(names)} · edges (shared terms >= 8): {len(edges)}", "",
+             "| note A | note B | shared | kuch shared terms |", "|---|---|---|---|"]
+    for a_, b_, n, terms in edges:
+        lines.append(f"| {a_} | {b_} | {n} | {', '.join(terms)} |")
+    out = os.path.join(LAB, "GRAPH.md")
+    open(out, "w", encoding="utf-8").write("\n".join(lines) + "\n")
+    print(f"GRAPH.md: {len(names)} notes, {len(edges)} edges")
+    return 0
+
+
+def cmd_evidence(a):
+    """Evidence store — claim -> source -> confidence (notes ke Sources se)."""
+    import re
+    rows = []
+    for f in _note_files():
+        t = _read(f)
+        name = os.path.basename(f)
+        m = re.search(r"^## Sources\s*$(.*?)(?=^## |\Z)", t, flags=re.M | re.S)
+        srcs = []
+        if m:
+            for ln in m.group(1).splitlines():
+                ln = ln.strip()
+                if ln.startswith(("- ", "* ")) and len(ln) > 4:
+                    srcs.append(ln[2:].strip())
+        conf = "—"
+        mc = re.search(r"Confidence[:*\s]+(high|medium|low)", t, flags=re.I)
+        if mc:
+            conf = mc.group(1).lower()
+        rows.append((name, len(srcs), conf, srcs[:2]))
+    rows.sort(key=lambda r: -r[1])
+    lines = ["# Evidence store — claim -> source -> confidence", "",
+             "| note | #sources | confidence | top sources |", "|---|---|---|---|"]
+    for name, n, conf, top in rows:
+        lines.append(f"| {name} | {n} | {conf} | {'; '.join(t[:60] for t in top)} |")
+    out = os.path.join(LAB, "EVIDENCE.md")
+    open(out, "w", encoding="utf-8").write("\n".join(lines) + "\n")
+    print(f"EVIDENCE.md: {len(rows)} notes")
+    return 0
+
+
+def cmd_repro(a):
+    """Reproducibility check — note me likhi command ka file hai ya nahi."""
+    import re
+    missing, found = [], 0
+    for f in _note_files():
+        t = _read(f)
+        for ln in t.splitlines():
+            ln = ln.strip()
+            if not re.match(r"(python3|node|bash)\s", ln):
+                continue
+            found += 1
+            parts = ln.split()
+            target = parts[1] if len(parts) > 1 else ""
+            if not target or target.startswith("-"):
+                continue
+            cand = os.path.join(LAB, target)
+            if os.path.exists(cand):
+                continue
+            if target.endswith((".py", ".js")) and not os.path.exists(cand):
+                missing.append((os.path.basename(f), ln[:80]))
+    print(f"commands: {found} | missing file: {len(missing)}")
+    for n, c in missing[:15]:
+        print(f"  {n}: {c}")
+    return 1 if missing else 0
+
+
 def main(argv=None):
     import argparse
     ap = argparse.ArgumentParser(prog="lab.py")
@@ -394,6 +500,9 @@ def main(argv=None):
     sub.add_parser("dashboard").set_defaults(fn=cmd_dashboard)
     p = sub.add_parser("search"); p.add_argument("query", nargs="+"); p.set_defaults(fn=cmd_search)
     p = sub.add_parser("method"); p.add_argument("name", nargs="*"); p.set_defaults(fn=cmd_method)
+    sub.add_parser("graph").set_defaults(fn=cmd_graph)
+    sub.add_parser("evidence").set_defaults(fn=cmd_evidence)
+    sub.add_parser("repro").set_defaults(fn=cmd_repro)
     a = ap.parse_args(argv)
     return a.fn(a)
 
